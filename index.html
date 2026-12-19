@@ -176,6 +176,42 @@
     </div>
   </section>
 
+  <!-- PROJECT VIDEOS -->
+  <section class="videos" id="videos">
+    <div class="section-head reveal">
+      <p class="eyebrow">Project Walkthroughs</p>
+      <h2>See Portofino in Motion</h2>
+      <p class="section-lede">Watch facade and lifestyle reels of Antonello, Rafaello, and the Portofino community before your visit.</p>
+    </div>
+    <div class="video-grid reveal">
+      <article class="video-project-card" data-project="portofino">
+        <img src="https://img.youtube.com/vi/xYP6C1Cb23M/hqdefault.jpg" alt="Portofino Videos">
+        <div class="vp-overlay"><span class="vp-play">&#9658;</span></div>
+        <div class="vp-label">
+          <h3>Portofino by Brittany</h3>
+          <span class="vp-count">5 videos</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="vm-backdrop" data-close="video"></div>
+    <div class="vm-panel">
+      <button class="vm-close" data-close="video" aria-label="Close">&times;</button>
+      <button class="vm-back" id="vmBack" aria-label="Back to list">&larr; Back</button>
+      <div class="vm-list-view" id="vmListView">
+        <h3 id="vmProjectName">Project Name</h3>
+        <div class="vm-video-list" id="vmVideoList"></div>
+      </div>
+      <div class="vm-player-view" id="vmPlayerView">
+        <h3 id="vmVideoTitle">Video Title</h3>
+        <div class="vm-player-wrap" id="vmPlayerWrap"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- AMENITIES -->
   <section class="amenities" id="amenities">
     <div class="section-head reveal">

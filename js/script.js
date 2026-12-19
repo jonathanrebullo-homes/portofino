@@ -33,6 +33,84 @@ if (stickyBtn && contactSection) {
   contactObserver.observe(contactSection);
 }
 
+// Project videos data.
+const VIDEO_PROJECTS = {
+  'portofino': {
+    name: 'Portofino by Brittany',
+    videos: [
+      { title: 'Antonello Walkthrough Reel', thumb: 'https://img.youtube.com/vi/xYP6C1Cb23M/hqdefault.jpg', youtube: 'xYP6C1Cb23M' },
+      { title: 'Antonello Facade Reel', thumb: 'https://img.youtube.com/vi/5GsXU_n5_kU/hqdefault.jpg', youtube: '5GsXU_n5_kU' },
+      { title: 'Rafaello Facade Reel', thumb: 'https://img.youtube.com/vi/Ht3F1M3sZ9w/hqdefault.jpg', youtube: 'Ht3F1M3sZ9w' },
+      { title: 'Rafaello Walkthrough Reel', thumb: 'https://img.youtube.com/vi/wMgGiue1P2I/hqdefault.jpg', youtube: 'wMgGiue1P2I' },
+      { title: 'Lifestyle at Portofino Reel', thumb: 'https://img.youtube.com/vi/tTxi6xMKD8U/hqdefault.jpg', youtube: 'tTxi6xMKD8U' }
+    ]
+  }
+};
+
+// Video modal logic
+const videoModal = document.getElementById('videoModal');
+const vmListView = document.getElementById('vmListView');
+const vmPlayerView = document.getElementById('vmPlayerView');
+const vmProjectName = document.getElementById('vmProjectName');
+const vmVideoList = document.getElementById('vmVideoList');
+const vmVideoTitle = document.getElementById('vmVideoTitle');
+const vmPlayerWrap = document.getElementById('vmPlayerWrap');
+const vmBack = document.getElementById('vmBack');
+
+function openProjectModal(projectId) {
+  const project = VIDEO_PROJECTS[projectId];
+  if (!project) return;
+  vmProjectName.textContent = project.name;
+  vmVideoList.innerHTML = '';
+  project.videos.forEach(video => {
+    const row = document.createElement('div');
+    row.className = 'vm-video-row';
+    row.innerHTML = `
+      <img src="${video.thumb}" alt="${video.title}">
+      <span class="vm-row-title">${video.title}</span>
+      <span class="vm-row-play">&#9658; Play</span>
+    `;
+    row.addEventListener('click', () => openPlayer(video));
+    vmVideoList.appendChild(row);
+  });
+  vmListView.classList.remove('hide');
+  vmPlayerView.classList.remove('show');
+  vmBack.classList.remove('show');
+  videoModal.classList.add('open');
+  videoModal.setAttribute('aria-hidden', 'false');
+}
+
+function openPlayer(video) {
+  vmVideoTitle.textContent = video.title;
+  if (video.youtube) {
+    vmPlayerWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.youtube}" title="${video.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    vmPlayerWrap.innerHTML = `<div class="vm-soon"><strong>Video coming soon</strong><span>This walkthrough is being uploaded — check back shortly.</span></div>`;
+  }
+  vmListView.classList.add('hide');
+  vmPlayerView.classList.add('show');
+  vmBack.classList.add('show');
+}
+
+function closeVideoModal() {
+  videoModal.classList.remove('open');
+  videoModal.setAttribute('aria-hidden', 'true');
+  vmPlayerWrap.innerHTML = '';
+}
+
+document.querySelectorAll('.video-project-card').forEach(card => {
+  card.addEventListener('click', () => openProjectModal(card.dataset.project));
+});
+document.querySelectorAll('[data-close="video"]').forEach(el => {
+  el.addEventListener('click', closeVideoModal);
+});
+vmBack.addEventListener('click', () => {
+  vmListView.classList.remove('hide');
+  vmPlayerView.classList.remove('show');
+  vmBack.classList.remove('show');
+  vmPlayerWrap.innerHTML = '';
+});
+
 // Sample Photos data per community / model
 const PHOTO_PROJECTS = {
   'heights': {
@@ -169,6 +247,7 @@ document.querySelectorAll('[data-close="photo"]').forEach(el => el.addEventListe
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (photoModal.classList.contains('open')) closePhotoModal();
+    if (videoModal.classList.contains('open')) closeVideoModal();
   }
   if (photoModal.classList.contains('open')) {
     if (e.key === 'ArrowLeft') showPhoto(pmIndex - 1);
