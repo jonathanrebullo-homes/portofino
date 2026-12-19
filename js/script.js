@@ -42,7 +42,8 @@ const VIDEO_PROJECTS = {
       { title: 'Antonello Facade Reel', thumb: 'https://img.youtube.com/vi/5GsXU_n5_kU/hqdefault.jpg', youtube: '5GsXU_n5_kU' },
       { title: 'Rafaello Facade Reel', thumb: 'https://img.youtube.com/vi/Ht3F1M3sZ9w/hqdefault.jpg', youtube: 'Ht3F1M3sZ9w' },
       { title: 'Rafaello Walkthrough Reel', thumb: 'https://img.youtube.com/vi/wMgGiue1P2I/hqdefault.jpg', youtube: 'wMgGiue1P2I' },
-      { title: 'Lifestyle at Portofino Reel', thumb: 'https://img.youtube.com/vi/tTxi6xMKD8U/hqdefault.jpg', youtube: 'tTxi6xMKD8U' }
+      { title: 'Lifestyle at Portofino Reel', thumb: 'https://img.youtube.com/vi/tTxi6xMKD8U/hqdefault.jpg', youtube: 'tTxi6xMKD8U' },
+      { title: 'Portofino Walkthrough', thumb: 'https://img.youtube.com/vi/xZdcjBKuAs0/hqdefault.jpg', youtube: 'xZdcjBKuAs0' }
     ]
   }
 };
